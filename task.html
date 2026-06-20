@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="task.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <nav>
+      <h1>Task App</h1>
+      <button id="create-task">Create Task</button>
+    </nav>
+
+    <div class="show-task-area">
+      
+    </div>
+
+    <!-- overlay -->
+    <div class="ios-backdrop">
+      <div class="ios-modal">
+        <div class="ios-header">
+          <button type="button" class="ios-btn-text">Cancel</button>
+          <h1 class="ios-title">New Task</h1>
+          <div class="ios-header-spacer"></div>
+        </div>
+
+        <form class="ios-form">
+          <div class="ios-inset-group">
+            <div class="ios-row">
+              <label for="task-title" class="ios-label">Title</label>
+              <input
+                type="text"
+                id="task-title"
+                class="ios-input"
+                placeholder="e.g., Buy groceries"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="ios-row ios-row-top-align">
+              <label for="task-notes" class="ios-label">Notes</label>
+              <textarea
+                id="task-notes"
+                class="ios-textarea"
+                placeholder="Additional details..."
+                autocomplete="off"
+              ></textarea>
+            </div>
+
+            <div class="ios-row">
+              <label for="task-category" class="ios-label">Category</label>
+              <div class="ios-select-wrapper">
+                <select id="task-category" class="ios-select" required>
+                  <option value="" disabled selected hidden>None</option>
+                  <option value="work">Work</option>
+                  <option value="personal">Personal</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="health">Health</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="ios-btn-primary">Add Task</button>
+        </form>
+      </div>
+    </div>
+    <script src="task.js"></script>
+  </body>
+</html>

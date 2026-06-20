@@ -1,0 +1,586 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    system-ui, sans-serif;
+}
+
+/* --- macOS System Variables --- */
+:root {
+  --window-bg: #ffffff;
+  --titlebar-bg: #f6f6f6;
+  --body-bg: #ececec;
+
+  /* Text Mechanics */
+  --text-main: #1d1d1f;
+  --text-mute: #6e6e73;
+
+  /* Native App Colors */
+  --accent-blue: #007aff;
+  --accent-blue-hover: #0063cc;
+  --accent-green: #34c759;
+  --accent-green-hover: #28a745;
+  --accent-red: #ff3b30;
+
+  /* Window Controls */
+  --mac-close: #ff5f56;
+  --mac-minimize: #ffbd2e;
+  --mac-expand: #27c93f;
+
+  /* High-Fidelity Multi-layered macOS Shadow */
+  --mac-shadow:
+    0 0 1px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05),
+    0 16px 40px rgba(0, 0, 0, 0.12);
+
+  --transition-smooth: 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- Navigation Bar Theme --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background-color: rgba(255, 255, 255, 0.8); /* Translucent Apple style */
+  backdrop-filter: blur(20px); /* Frosted glass effect */
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: fixed; /* Keeps header pinned at the top like a native app */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* App Title */
+nav h1 {
+  margin: 0;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  color: var(--text-main, #1d1d1f);
+  letter-spacing: -0.02em; /* Tight kerning for premium feel */
+}
+
+/* Primary "Create Task" Button */
+#create-task {
+  font-family: inherit;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  background-color: var(--accent-blue, #007aff);
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px; /* Slightly softer curve for app-level controls */
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 122, 255, 0.2);
+  transition:
+    background-color var(--transition-smooth, 0.2s),
+    transform 0.1s ease,
+    box-shadow var(--transition-smooth, 0.2s);
+}
+
+/* --- Micro-interactions --- */
+
+/* Hover state: Gentle color shift and depth change */
+#create-task:hover {
+  background-color: var(--accent-blue-hover, #0063cc);
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+/* Active state: Tactile hardware-like click feedback */
+#create-task:active {
+  transform: scale(0.96);
+  box-shadow: 0 1px 2px rgba(0, 122, 255, 0.1);
+}
+
+/* --- The macOS Window Frame --- */
+.mac-window {
+  background: var(--window-bg);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: var(--mac-shadow);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+}
+
+/* Micro-interaction: Window fluid lift on hover */
+.mac-window:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 1px rgba(0, 0, 0, 0.2),
+    0 12px 24px rgba(0, 0, 0, 0.06),
+    0 24px 50px rgba(0, 0, 0, 0.16);
+}
+
+/* --- Window Titlebar --- */
+.window-titlebar {
+  background: var(--titlebar-bg);
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  user-select: none;
+}
+
+.traffic-lights {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+  display: inline-block;
+  background-color: #ddd;
+}
+
+.dot-close {
+  background-color: var(--mac-close);
+}
+.dot-minimize {
+  background-color: var(--mac-minimize);
+}
+.dot-expand {
+  background-color: var(--mac-expand);
+}
+
+/* Micro-interaction: Reveal native glyph markers on window control hover */
+.traffic-lights:hover .dot::after {
+  opacity: 0.7;
+}
+
+.dot-close::after {
+  content: "×";
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #4c0002;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.dot-minimize::after {
+  content: "–";
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #5c3e00;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.dot-expand::after {
+  content: "+";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8px;
+  color: #004c00;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.window-title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+}
+
+.titlebar-spacer {
+  width: 52px; /* Matches the visual weight of traffic lights to perfectly center title */
+}
+
+/* --- Window Content Body --- */
+.window-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-meta {
+  display: flex;
+}
+
+.task-type {
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--accent-blue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  /* text-decoration: none; */
+}
+
+.task-description {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-mute);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* --- Action Footer Layout (Highly Responsive) --- */
+.window-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  gap: 12px;
+  flex-wrap: wrap; /* Prevents button collision on ultra-small screens */
+}
+
+.primary-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Native App Style Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.8125rem; /* ~13px native macOS app standard */
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-blue-hover);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.15);
+  color: var(--text-main);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:hover {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Micro-interaction: Native tactile push feedback */
+.btn:active,
+.btn-icon:active {
+  transform: scale(0.96);
+}
+
+/* Delete Icon Design */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-mute);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.btn-icon:hover {
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--accent-red);
+}
+
+/* --- Mobile Responsiveness Adjustments --- */
+@media (max-width: 360px) {
+  .window-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .primary-actions {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+    padding: 8px;
+  }
+  .btn-icon {
+    align-self: flex-end;
+  }
+}
+
+.show-task-area {
+  width: 100%;
+  height: fit-content;
+  margin-top: 5rem;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 1rem;
+  gap: 2rem;
+  padding-left: 1rem;
+}
+
+/* --- iOS System Resets & Fonts --- */
+.ios-backdrop,
+.ios-backdrop * {
+  box-sizing: border-box;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Darkened Blur Overlay --- */
+.ios-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 16px;
+  display: none;
+}
+
+/* --- Modal Container --- */
+.ios-modal {
+  background-color: #f2f2f7; /* iOS System Gray 6 Background */
+  width: 100%;
+  max-width: 400px;
+  border-radius: 14px;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: iosSlideUp 0.35s cubic-bezier(0.15, 0.85, 0.35, 1);
+}
+
+/* --- Header Layout --- */
+.ios-header {
+  height: 56px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 0.5px solid #c6c6c8; /* iOS standard thin separator */
+}
+
+.ios-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+  flex: 1;
+}
+
+.ios-btn-text {
+  color: #007aff; /* iOS System Blue */
+  background: none;
+  border: none;
+  font-size: 17px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 0;
+  width: 60px;
+  text-align: left;
+}
+
+.ios-btn-text:active {
+  opacity: 0.7;
+}
+
+.ios-header-spacer {
+  width: 60px; /* Perfectly balances the Cancel button width for precise center alignment */
+}
+
+/* --- Form & Inset Grouping --- */
+.ios-form {
+  padding: 20px 0;
+}
+
+.ios-inset-group {
+  background-color: #ffffff;
+  border-radius: 10px;
+  margin: 0 16px 24px 16px;
+  padding-left: 16px; /* Inset pattern leaves left padding for borders */
+}
+
+/* --- Row Layouts --- */
+.ios-row {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* iOS standard touch target height minimum */
+  padding-right: 16px;
+}
+
+.ios-row:not(:last-child) {
+  border-bottom: 0.5px solid #e5e5ea;
+}
+
+.ios-label {
+  font-size: 17px;
+  color: #000000;
+  width: 90px;
+  flex-shrink: 0;
+}
+
+/* --- Inputs & Dropdowns --- */
+.ios-input,
+.ios-select {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  color: #000000;
+  background: transparent;
+  height: 44px;
+  width: 100%;
+}
+
+.ios-input::placeholder {
+  color: #c4c4c6; /* iOS placeholder color */
+}
+
+/* Custom Chevron for Native Select Dropdown */
+.ios-select-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.ios-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 24px;
+  cursor: pointer;
+}
+
+/* When select has no value chosen, mimic placeholder gray */
+.ios-select:invalid {
+  color: #c4c4c6;
+}
+
+.ios-select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #c4c4c6;
+  border-bottom: 2px solid #c4c4c6;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* --- Primary Button --- */
+.ios-btn-primary {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 0 16px;
+  background-color: #007aff;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  height: 50px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ios-btn-primary:active {
+  background-color: #0056b3; /* Darker blue on press state */
+}
+
+/* --- Native Animation --- */
+@keyframes iosSlideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --- New CSS for the Notes / Description Field --- */
+
+/* Overrides the standard center alignment to keep the label at the top */
+.ios-row-top-align {
+  align-items: flex-start !important;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+/* Native iOS-styled multiline text area */
+.ios-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  line-height: 1.3;
+  color: #000000;
+  background: transparent;
+  resize: none; /* Prevents the desktop resize handle from breaking the UI */
+  height: 70px; /* Sets a clean, standard 3-line viewing window */
+  font-family: inherit; /* Forces standard system font stack inheritance */
+  padding: 0;
+}
+
+/* Mimics the native light gray placeholder tone */
+.ios-textarea::placeholder {
+  color: #c4c4c6;
+}
